@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trigonometry Basics: Right Triangles</title>
+<meta name="description" content="An adaptive, self-paced refresher on right-triangle trigonometry (sine, cosine, tangent, their inverses, and the Pythagorean theorem) for introductory college physics students.">
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f3f6fa; --ink: #1a1a1a; --muted: #4a4f57; --line: #8a94a3;
+    --brand: #1d3557; --accent: #0b5d97; --good: #116b3a; --goodbg: #e6f4ec;
+    --bad: #a3271c; --badbg: #fcebea; --warn: #7a4e00; --warnbg: #fff5dc; --focus: #b35c00;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 112.5%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; }
+  a { color: var(--accent); }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--brand); color: #fff; padding: .5rem 1rem; z-index: 10; }
+  .skip:focus { left: .5rem; top: .5rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  header.bar { background: var(--brand); color: #fff; padding: .75rem 1.25rem; }
+  header.bar a { color: #fff; }
+  header.bar .back { display: inline-block; margin-bottom: .25rem; font-size: .9rem; }
+  header.bar h1 { margin: .1rem 0 0; font-size: 1.45rem; line-height: 1.25; }
+  header.bar p { margin: .2rem 0 0; font-size: .9rem; color: #dbe6f3; }
+  main { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+  h2 { font-size: 1.35rem; line-height: 1.3; margin: 0 0 .6rem; color: var(--brand); }
+  h3 { font-size: 1.1rem; margin: 1rem 0 .4rem; }
+  .panel { background: var(--panel); border: 1px solid #c9d3df; border-radius: .6rem; padding: 1rem 1.1rem; margin: 1rem 0; }
+  .progress-wrap { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; font-size: .95rem; color: var(--muted); }
+  progress { width: 12rem; height: 1rem; accent-color: var(--accent); }
+  .eq-sm { font-family: "Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-size: 1.15rem; }
+  var { font-style: italic; font-family: "Cambria Math", Cambria, "Times New Roman", serif; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .85em; margin: 0 .12em; line-height: 1.1; }
+  .frac > span:nth-child(2) { border-bottom: 2px solid currentColor; padding: 0 .15em; }
+  .frac > span:nth-child(3) { padding: 0 .15em; }
+  .rad { border-top: 2px solid currentColor; padding: 0 .1em; }
+  .given { font-family: "Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-size: 1.2rem; text-align: center; margin: .4rem 0 1rem; line-height: 1.5; }
+  .wordprob { font-size: 1.1rem; margin: .2rem 0 .8rem; }
+  .fig { margin: .4rem 0; }
+  .fig svg { display: block; width: 100%; max-width: 27rem; height: auto; margin: 0 auto; }
+  .fig .tri { fill: #e8eef6; stroke: #1a1a1a; stroke-width: 3; stroke-linejoin: round; }
+  .fig .sq { fill: none; stroke: #1a1a1a; stroke-width: 2; }
+  .fig .arc { fill: none; stroke: #0b5d97; stroke-width: 2.5; }
+  .fig text { font-family: "Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-size: 21px; fill: #1a1a1a;
+              paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+  .fig text.unk { font-weight: 700; }
+  .fig text.inner { font-size: 24px; }
+  .nw { white-space: nowrap; }
+  .fig tspan.g { font-style: italic; }
+  form.answer { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; justify-content: center; }
+  form.answer label { font-size: 1.3rem; }
+  .unit { font-size: 1.2rem; font-family: "Cambria Math", Cambria, "Times New Roman", serif; }
+  input[type=text] { font-size: 1.3rem; width: 8.5rem; padding: .4rem .55rem; border: 2px solid #5c6673; border-radius: .4rem; color: var(--ink); background: #fff; }
+  input[aria-invalid=true] { border-color: var(--bad); }
+  button { font: inherit; font-size: 1rem; padding: .55rem 1.1rem; border-radius: .45rem; border: 2px solid var(--accent);
+           background: var(--accent); color: #fff; cursor: pointer; min-height: 2.75rem; }
+  button.secondary { background: #fff; color: var(--accent); }
+  button:hover { filter: brightness(.92); }
+  button:disabled { cursor: not-allowed; opacity: .6; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .9rem; }
+  .row.center { justify-content: center; }
+  .error { color: var(--bad); font-weight: 600; text-align: center; margin: .5rem 0 0; }
+  .feedback { border-radius: .5rem; padding: .85rem 1rem; margin-top: 1rem; border: 2px solid; }
+  .feedback.good { background: var(--goodbg); border-color: var(--good); }
+  .feedback.bad { background: var(--badbg); border-color: var(--bad); }
+  .feedback.hint { background: var(--warnbg); border-color: var(--warn); }
+  .feedback h3 { margin-top: 0; }
+  .feedback.good h3 { color: var(--good); }
+  .feedback.bad h3 { color: var(--bad); }
+  .feedback.hint h3 { color: var(--warn); }
+  .feedback ol { margin: .4rem 0 .4rem 1.3rem; padding: 0; }
+  .feedback li { margin: .35rem 0; }
+  details { margin: .6rem 0; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: .25rem 0; }
+  .tip { background: #fff; border: 1px solid #c9d3df; border-radius: .5rem; padding: .6rem .8rem; margin: .6rem 0; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-size: 1.1rem; font-weight: 600; margin-bottom: .5rem; }
+  .choice { display: flex; align-items: center; gap: .6rem; padding: .55rem .7rem; margin: .4rem 0; background: #fff;
+            border: 2px solid #c9d3df; border-radius: .45rem; cursor: pointer; }
+  .choice .eq-sm { font-size: 1.5rem; }
+  .choice input { width: 1.25rem; height: 1.25rem; accent-color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; margin: .6rem 0; font-size: .95rem; }
+  th, td { border: 1px solid #a9b4c2; padding: .45rem .55rem; text-align: left; vertical-align: top; }
+  th { background: var(--brand); color: #fff; }
+  .badge { font-weight: 700; white-space: nowrap; }
+  .badge.good { color: var(--good); } .badge.ok { color: var(--accent); } .badge.bad { color: var(--bad); }
+  .note { font-size: .9rem; color: var(--muted); }
+  [hidden] { display: none !important; }
+  @media (max-width: 30rem) { html { font-size: 100%; } progress { width: 100%; } }
+  @media (prefers-reduced-motion: no-preference) { .feedback { animation: fade .2s ease-out; } @keyframes fade { from { opacity: .4; } to { opacity: 1; } } }
+  @media (forced-colors: active) {
+    .fig .tri { fill: Canvas; stroke: CanvasText; } .fig .sq, .fig .arc { stroke: CanvasText; }
+    .fig text { fill: CanvasText; stroke: Canvas; }
+  }
+  @media print {
+    header.bar, .noprint, #lesson, #intro { display: none !important; }
+    body { font-size: 11pt; } .panel { border: 1px solid #999; background: #fff; }
+    th { background: #ddd; color: #000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tutorial</a>
+<header class="bar">
+  <a class="back" href="../../">&larr; All tutorials</a>
+  <h1>Trigonometry Basics: Right Triangles</h1>
+  <p>A self-paced refresher for College Physics</p>
+</header>
+
+<main id="main">
+  <!-- ============ INTRO ============ -->
+  <section id="intro" aria-labelledby="intro-h">
+    <h2 id="intro-h" tabindex="-1">Welcome</h2>
+    <p>Physics leans on a few right-triangle tools again and again: the Pythagorean theorem, sine, cosine, tangent, and their inverses. This tutorial refreshes them one at a time.</p>
+    <ul>
+      <li><strong>It adapts to you.</strong> Get a type of problem right and you move on. If one gives you trouble, you get a short explanation and more practice.</li>
+      <li><strong>Time:</strong> about 5 minutes if this is familiar, up to about 30 minutes if it's rusty. There is no time limit.</li>
+      <li><strong>You need a calculator</strong> set to <strong>degree mode</strong> (DEG). Quick test: sin&nbsp;30 should give 0.5. If you get &minus;0.988, it's in radian mode.</li>
+      <li><strong>Answers:</strong> type a number such as <span class="eq-sm">6.88</span>. Round lengths to two decimal places and angles to one (for example <span class="eq-sm">36.9</span>). Close answers count, so small rounding differences are fine. Units are optional.</li>
+      <li><strong>Labels:</strong> angles are <var>&theta;</var> (theta) and <var>&phi;</var> (phi). The sides are <var>A</var>, <var>B</var>, <var>C</var> or <var>a</var>, <var>b</var>, <var>c</var>; both styles appear in textbooks. <var>C</var> (or <var>c</var>) is always the hypotenuse.</li>
+      <li><strong>At the end</strong> you'll get a summary of what to practice. Nothing is saved or sent anywhere; print or save the summary if you need a record.</li>
+    </ul>
+    <p><label for="student-name">Your name (optional; appears only on your printed summary):</label><br>
+      <input type="text" id="student-name" autocomplete="name" style="width: 100%; max-width: 20rem; font-size: 1.05rem;"></p>
+    <div class="row"><button type="button" id="start-btn">Start the tutorial</button></div>
+  </section>
+
+  <!-- ============ LESSON ============ -->
+  <section id="lesson" hidden aria-labelledby="concept-h">
+    <div class="progress-wrap">
+      <span id="progress-text">Topic 1 of 6</span>
+      <progress id="progress" max="6" value="0" aria-label="Topics completed"></progress>
+    </div>
+
+    <div class="panel" id="concept-panel">
+      <h2 id="concept-h" tabindex="-1"></h2>
+      <div id="concept-idea"></div>
+      <details id="concept-details">
+        <summary>Show me a worked example</summary>
+        <div id="concept-more"></div>
+      </details>
+    </div>
+
+    <div class="panel" id="problem-panel">
+      <h3 id="problem-h" tabindex="-1">Problem</h3>
+      <p id="problem-prompt"></p>
+      <div id="problem-fig" class="fig"></div>
+      <p id="problem-given" class="given"></p>
+      <details id="sketch-wrap" hidden>
+        <summary>Stuck? Show a sketch</summary>
+        <div id="sketch" class="fig"></div>
+      </details>
+
+      <form class="answer" id="answer-form" novalidate>
+        <label for="answer" id="answer-label"></label>
+        <input type="text" id="answer" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="problem-given answer-unit answer-error">
+        <span id="answer-unit" class="unit"></span>
+        <button type="submit" id="check-btn">Check</button>
+        <button type="button" class="secondary" id="hint-btn">Hint</button>
+      </form>
+
+      <form id="choice-form" novalidate hidden>
+        <fieldset>
+          <legend id="choice-legend"></legend>
+          <div id="choices"></div>
+        </fieldset>
+        <div class="row center">
+          <button type="submit" id="check-btn-2">Check</button>
+          <button type="button" class="secondary" id="hint-btn-2">Hint</button>
+        </div>
+      </form>
+      <p id="answer-error" class="error" role="alert"></p>
+
+      <div id="feedback" class="feedback" hidden tabindex="-1"></div>
+      <div class="row center" id="next-row" hidden>
+        <button type="button" id="next-btn">Next problem</button>
+      </div>
+    </div>
+    <p class="note noprint">Want to stop early? <button type="button" class="secondary" id="finish-early">Finish and see my summary</button></p>
+  </section>
+
+  <!-- ============ SUMMARY ============ -->
+  <section id="summary" hidden aria-labelledby="summary-h">
+    <h2 id="summary-h" tabindex="-1">Your summary</h2>
+    <p id="summary-meta"></p>
+    <div id="summary-headline" class="panel"></div>
+    <h3>Results by topic</h3>
+    <table>
+      <caption class="sr-only">Results for each trigonometry topic</caption>
+      <thead><tr><th scope="col">Topic</th><th scope="col">Result</th><th scope="col">Correct on first try</th></tr></thead>
+      <tbody id="summary-rows"></tbody>
+    </table>
+    <div id="summary-work"></div>
+    <div class="row noprint">
+      <button type="button" id="practice-btn">Practice my weak topics again</button>
+      <button type="button" class="secondary" id="print-btn">Print or save as PDF</button>
+      <button type="button" class="secondary" id="copy-btn">Copy summary text</button>
+      <button type="button" class="secondary" id="restart-btn">Start over</button>
+    </div>
+    <p id="copy-status" class="note" role="status"></p>
+  </section>
+  <p class="note">Trigonometry Basics tutorial. Practice links point to free OpenStax textbooks (CC BY 4.0).</p>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  // ---------- small helpers ----------
+  const $ = (id) => document.getElementById(id);
+  const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = (arr) => { for (let i = arr.length - 1; i > 0; i--) { const j = ri(0, i); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+  const MINUS = "−";
+  const D = Math.PI / 180;
+  const TRIG = { sin: (a) => Math.sin(a * D), cos: (a) => Math.cos(a * D), tan: (a) => Math.tan(a * D) };
+  const TRIG_RAD = { sin: Math.sin, cos: Math.cos, tan: Math.tan };
+  const ATRIG = { sin: (x) => Math.asin(x) / D, cos: (x) => Math.acos(x) / D, tan: (x) => Math.atan(x) / D };
+  const FNWORD = { sin: "sine", cos: "cosine", tan: "tangent" };
+  const SOH = { sin: "SOH", cos: "CAH", tan: "TOA" };
+  const NUM = { sin: "opp", cos: "adj", tan: "opp" };   // numerator side of each ratio
+  const DEN = { sin: "hyp", cos: "hyp", tan: "adj" };   // denominator side
+  const GREEK = { "θ": "theta", "φ": "phi" };
+
+  // Spoken text of an HTML snippet (drops anything aria-hidden).
+  const spoken = (html) => { const d = document.createElement("div"); d.innerHTML = html; d.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove()); return d.textContent.replace(/\s+/g, " ").trim(); };
+  const V = (v) => `<var>${v}</var>`;
+  const G = (g) => `<var><span aria-hidden="true">${g}</span><span class="sr-only">${GREEK[g]}</span></var>`;
+  const FN = (fn) => `<span aria-hidden="true">${fn}</span><span class="sr-only">${FNWORD[fn]}</span>`;
+  const INV = (fn) => `<span aria-hidden="true">${fn}<sup>${MINUS}1</sup></span><span class="sr-only">inverse ${FNWORD[fn]}</span>`;
+  const F = (num, den) => `<span class="frac"><span class="sr-only">${spoken(String(num))} over ${spoken(String(den))}</span><span aria-hidden="true">${num}</span><span aria-hidden="true">${den}</span></span>`;
+  const SQ = (x) => `${x}<sup aria-hidden="true">2</sup><span class="sr-only"> squared</span>`;
+  const SQRT = (inner) => `<span class="sr-only">the square root of ${spoken(inner)}</span><span aria-hidden="true">&radic;<span class="rad">${inner}</span></span>`;
+  const fmt = (x, d = 2) => { let s = (Math.round(x * 10 ** d) / 10 ** d).toFixed(d); if (s.includes(".")) s = s.replace(/0+$/, "").replace(/\.$/, ""); return s; };
+  const f1 = (x) => x.toFixed(1);
+  const f4 = (x) => x.toFixed(4);
+  const val = (x) => (Number.isInteger(x) ? String(x) : f1(x));
+  const deg = (x) => `${fmt(x, 1)}°`;
+  const angPick = (lo = 18, hi = 72) => { let a; do { a = ri(lo, hi); } while (a >= 42 && a <= 48); return a; };
+  const close = (u, target, isAngle) => isAngle ? Math.abs(u - target) <= 0.5 : Math.abs(u - target) <= Math.max(0.02, Math.abs(target) * 0.01);
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  function names() {
+    const up = Math.random() < 0.5, [o, a] = shuffle(["A", "B"]);
+    const c = (s) => (up ? s : s.toLowerCase());
+    return { opp: c(o), adj: c(a), hyp: c("C") };
+  }
+
+  // ---------- triangle diagram ----------
+  // o: { ang (degrees at corner P), variant 0-3, gP / gQ (Greek name at P / Q or null),
+  //      lab {opp, adj, hyp}: label text, unk {..}: true if unknown,
+  //      who {opp, adj, hyp}: spoken name, say {..}: spoken length or "", angLab, angSay }
+  // P = the marked angle, R = the right angle, Q = the third corner. "opp" is side RQ, "adj" is PR, "hyp" is PQ.
+  function fig(o) {
+    const W = 460, H = 290, PX = 122, PY = 46;
+    const a = Math.min(68, Math.max(22, o.ang)) * D;
+    const tf = ([x, y]) => { if (o.variant & 1) [x, y] = [y, -x]; if (o.variant & 2) x = -x; return [x, -y]; };
+    let P = tf([0, 0]), R = tf([1, 0]), Q = tf([1, Math.tan(a)]);
+    const xs = [P[0], R[0], Q[0]], ys = [P[1], R[1], Q[1]];
+    const minx = Math.min(...xs), miny = Math.min(...ys), bw = Math.max(...xs) - minx, bh = Math.max(...ys) - miny;
+    const s = Math.min((W - 2 * PX) / bw, (H - 2 * PY) / bh);
+    const ox = (W - bw * s) / 2 - minx * s, oy = (H - bh * s) / 2 - miny * s;
+    const m = ([x, y]) => [x * s + ox, y * s + oy];
+    P = m(P); R = m(R); Q = m(Q);
+    const cx = (P[0] + R[0] + Q[0]) / 3, cy = (P[1] + R[1] + Q[1]) / 3;
+    const unit = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
+    const sub = (p, q) => [p[0] - q[0], p[1] - q[1]];
+    const n2 = (x) => x.toFixed(1);
+    const text = (pt, n, str, cls) => {
+      if (!str) return "";
+      const anchor = n[0] > 0.3 ? "start" : n[0] < -0.3 ? "end" : "middle";
+      const dy = n[1] > 0.3 ? "0.95em" : n[1] < -0.3 ? "-0.25em" : "0.35em";
+      const body = esc(str).replace(/([θφ])/g, '<tspan class="g">$1</tspan>');
+      return `<text x="${n2(pt[0])}" y="${n2(pt[1])}" dy="${dy}" text-anchor="${anchor}"${cls ? ` class="${cls}"` : ""}>${body}</text>`;
+    };
+    const sideLabel = (p1, p2, str, unk) => {
+      const M = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2], d = unit(sub(p2, p1));
+      let n = [-d[1], d[0]]; if (n[0] * (M[0] - cx) + n[1] * (M[1] - cy) < 0) n = [-n[0], -n[1]];
+      return text([M[0] + n[0] * 12, M[1] + n[1] * 12], n, str, unk ? "unk" : "");
+    };
+    const arc = (V0, A1, A2, r) => {
+      const u1 = unit(sub(A1, V0)), u2 = unit(sub(A2, V0));
+      const s1 = [V0[0] + u1[0] * r, V0[1] + u1[1] * r], s2 = [V0[0] + u2[0] * r, V0[1] + u2[1] * r];
+      const sweep = u1[0] * u2[1] - u1[1] * u2[0] > 0 ? 1 : 0;
+      return { path: `<path class="arc" d="M${n2(s1[0])},${n2(s1[1])} A${r},${r} 0 0 ${sweep} ${n2(s2[0])},${n2(s2[1])}"/>`, bis: unit([u1[0] + u2[0], u1[1] + u2[1]]) };
+    };
+    let g = "";
+    g += `<polygon class="tri" points="${[P, R, Q].map((p) => `${n2(p[0])},${n2(p[1])}`).join(" ")}"/>`;
+    const e1 = unit(sub(P, R)), e2 = unit(sub(Q, R)), k = 15;
+    g += `<polyline class="sq" points="${n2(R[0] + e1[0] * k)},${n2(R[1] + e1[1] * k)} ${n2(R[0] + (e1[0] + e2[0]) * k)},${n2(R[1] + (e1[1] + e2[1]) * k)} ${n2(R[0] + e2[0] * k)},${n2(R[1] + e2[1] * k)}"/>`;
+    const degP = Math.min(68, Math.max(22, o.ang));
+    if (o.gP) {
+      const r = degP < 35 ? 48 : 32, A = arc(P, R, Q, r);
+      g += A.path + text([P[0] + A.bis[0] * (r + 15), P[1] + A.bis[1] * (r + 15)], [0, 0], o.gP, "inner");
+      if (o.angLab) g += text([P[0] - A.bis[0] * 14, P[1] - A.bis[1] * 14], [-A.bis[0], -A.bis[1]], o.angLab, o.angUnk ? "unk" : "");
+    }
+    if (o.gQ) {
+      const degQ = 90 - degP, r = degQ < 35 ? 48 : 32, A = arc(Q, R, P, r);
+      g += A.path + text([Q[0] + A.bis[0] * (r + 15), Q[1] + A.bis[1] * (r + 15)], [0, 0], o.gQ, "inner");
+    }
+    g += sideLabel(R, Q, o.lab.opp, o.unk.opp) + sideLabel(P, R, o.lab.adj, o.unk.adj) + sideLabel(P, Q, o.lab.hyp, o.unk.hyp);
+
+    // Text description for screen readers: where each corner is, which corners each side joins.
+    const where = (p) => {
+      const v = p[1] < cy ? "top" : "bottom";
+      const h = p[0] < W / 2 - 0.2 * bw * s ? " left" : p[0] > W / 2 + 0.2 * bw * s ? " right" : "";
+      return v + h;
+    };
+    const pP = where(P), pR = where(R), pQ = where(Q);
+    const say = (x) => (x ? `; ${x}` : "");
+    const cornerP = o.gP ? `angle ${GREEK[o.gP]}` : "the corner";
+    let desc = `Diagram, not to scale: a right triangle. The right angle is at the ${pR} corner. `
+      + (o.gP ? `Angle ${GREEK[o.gP]} is at the ${pP} corner. ` : "")
+      + (o.gQ ? `Angle ${GREEK[o.gQ]} is at the ${pQ} corner. ` : "")
+      + `${cap(o.who.adj)} runs from the ${pP} corner${o.gP ? ` (${cornerP})` : ""} to the right angle${say(o.say.adj)}. `
+      + `${cap(o.who.opp)} runs from the right angle to the ${pQ} corner${say(o.say.opp)}. `
+      + `${cap(o.who.hyp)} runs from the ${pP} corner to the ${pQ} corner, across from the right angle${say(o.say.hyp)}.`
+      + (o.angSay ? ` ${o.angSay}` : "");
+    return `<p class="sr-only">${desc}</p><svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">${g}</svg>`;
+  }
+
+  // Standard labelled triangle. show[x]: "val" | "?" | "name"; nm = side names; v = side values.
+  function stdFig({ ang, variant, gP, gQ, nm, v, unit, show, angShow, angVal }) {
+    const lab = {}, unk = {}, who = {}, say = {};
+    ["opp", "adj", "hyp"].forEach((r) => {
+      who[r] = r === "hyp" ? `the hypotenuse, ${nm.hyp}` : `side ${nm[r]}`;
+      if (show[r] === "val") { lab[r] = `${nm[r]} = ${v[r]} ${unit}`; say[r] = `its length is ${v[r]} ${unit}`; }
+      else if (show[r] === "?") { lab[r] = `${nm[r]} = ?`; unk[r] = true; say[r] = "its length is unknown"; }
+      else { lab[r] = nm[r]; say[r] = ""; }
+    });
+    let angLab = "", angSay = "", angUnk = false;
+    if (angShow === "val") { angLab = `${gP} = ${angVal}°`; angSay = `Angle ${GREEK[gP]} is ${angVal} degrees.`; }
+    else if (angShow === "?") { angLab = `${gP} = ?`; angUnk = true; angSay = `Angle ${GREEK[gP]} is unknown.`; }
+    return fig({ ang, variant, gP, gQ, lab, unk, who, say, angLab, angSay, angUnk });
+  }
+
+  // Sketch for a word problem. sides: {opp:[label, who, say, unknown?], ...}
+  function sketch(ang, variant, gP, sides, angLab, angSay) {
+    const lab = {}, unk = {}, who = {}, say = {};
+    ["opp", "adj", "hyp"].forEach((r) => { const [l, w, s, u] = sides[r]; lab[r] = l; who[r] = w; say[r] = s; unk[r] = !!u; });
+    return fig({ ang, variant, gP, gQ: null, lab, unk, who, say, angLab, angSay, angUnk: /\?/.test(angLab || "") });
+  }
+
+  const ROLE = (r, g) => (r === "opp" ? `opposite ${G(g)}` : r === "adj" ? `adjacent to ${G(g)}` : "the hypotenuse");
+  const RAD_MSG = `Your answer matches what a calculator in <strong>radian mode</strong> gives. Switch it to <strong>degree mode</strong> (DEG) and try again on the next one. Quick test: sin 30 should give 0.5.`;
+
+  // ---------- problem makers ----------
+  // Each returns { form, prompt, fig?, given?, sketch?, vHTML, unit, ans, isAngle, steps[], hint, check, slips[[value,msg]], rad }
+  // or, for multiple choice: { form, choice:true, prompt, fig, options[{html, ok}], ansHTML, steps[], hint }
+  const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [9, 40, 41]];
+  const mk = {
+    pyth(form, fixed) {
+      const nm = fixed ? { opp: "A", adj: "B", hyp: "C" } : names();
+      const unit = fixed ? "m" : pick(["m", "cm", "m"]);
+      let o, a, c;                     // opp, adj, hyp lengths
+      if (fixed) { o = 3; a = 4; c = 5; }
+      else if (Math.random() < 0.5) { const t = pick(TRIPLES), k = pick([1, 1, 2]); [o, a] = shuffle([t[0] * k, t[1] * k]); c = t[2] * k; }
+      else { o = ri(20, 150) / 10; a = ri(20, 150) / 10; c = Math.hypot(o, a); if (form === "leg") { c = Math.round(c * 10) / 10; } }
+      const v = { opp: val(o), adj: val(a), hyp: val(c) };
+      const legs = ["opp", "adj"].sort((x, y) => nm[x].toLowerCase().localeCompare(nm[y].toLowerCase()));
+      const L1 = nm[legs[0]], L2 = nm[legs[1]], H = nm.hyp;
+      const law = `${SQ(V(L1))} + ${SQ(V(L2))} = ${SQ(V(H))}`;
+      const variant = fixed ? 0 : ri(0, 3), ang = Math.atan(o / a) / D;
+      let p;
+      if (form === "hyp") {
+        const x1 = legs[0] === "opp" ? o : a, x2 = legs[0] === "opp" ? a : o, sum = x1 * x1 + x2 * x2, ans = Math.sqrt(sum);
+        p = { vHTML: V(H), ans, unknown: "hyp",
+          given: `Given: ${V(L1)} = ${val(x1)} ${unit}, &nbsp;${V(L2)} = ${val(x2)} ${unit}. &nbsp;Find ${V(H)}.`,
+          steps: [`Pythagorean theorem: ${law}`, `${SQ(val(x1))} + ${SQ(val(x2))} = ${SQ(V(H))} &rarr; ${fmt(x1 * x1)} + ${fmt(x2 * x2)} = ${fmt(sum)}`, `Take the square root: ${V(H)} = ${SQRT(fmt(sum))} = ${fmt(ans)} ${unit}`],
+          hint: `Square each leg, add the squares, then take the square root: ${law}.`,
+          check: `${V(H)} = ${fmt(ans)} ${unit} is longer than either leg, as the hypotenuse must be.`,
+          slips: [[x1 + x2, `It looks like you added the two sides. Square each side first, add the squares, then take the square root.`],
+                  [sum, `That's ${SQ(V(H))}, not ${V(H)}. Take the square root as the last step.`]] };
+      } else {
+        const unkR = pick(["opp", "adj"]), knR = unkR === "opp" ? "adj" : "opp";
+        const kv = knR === "opp" ? o : a, diff = c * c - kv * kv, ans = Math.sqrt(diff);
+        const U = nm[unkR], K = nm[knR];
+        p = { vHTML: V(U), ans, unknown: unkR,
+          given: `Given: ${V(H)} = ${v.hyp} ${unit}, &nbsp;${V(K)} = ${val(kv)} ${unit}. &nbsp;Find ${V(U)}.`,
+          steps: [`Pythagorean theorem: ${law}`, `Get ${SQ(V(U))} alone by subtracting: ${SQ(V(U))} = ${SQ(V(H))} ${MINUS} ${SQ(V(K))}`,
+                  `${SQ(V(U))} = ${SQ(v.hyp)} ${MINUS} ${SQ(val(kv))} = ${fmt(c * c)} ${MINUS} ${fmt(kv * kv)} = ${fmt(diff)}`, `Take the square root: ${V(U)} = ${SQRT(fmt(diff))} = ${fmt(ans)} ${unit}`],
+          hint: `Rearrange to ${SQ(V(U))} = ${SQ(V(H))} ${MINUS} ${SQ(V(K))}. Subtract, then take the square root.`,
+          check: `${V(U)} = ${fmt(ans)} ${unit} is shorter than the hypotenuse (${v.hyp} ${unit}), as a leg must be.`,
+          slips: [[Math.sqrt(c * c + kv * kv), `The hypotenuse is the longest side, so a missing leg must be shorter than ${V(H)}. Subtract the squares instead of adding them.`],
+                  [diff, `That's ${SQ(V(U))}, not ${V(U)}. Take the square root as the last step.`],
+                  [c - kv, `Subtracting the sides doesn't work. Subtract their <em>squares</em>, then take the square root.`]] };
+        v[unkR] = "?";
+      }
+      const show = { opp: "val", adj: "val", hyp: "val" }; show[p.unknown] = "?";
+      Object.assign(p, { form, unit, isAngle: false, rad: null,
+        prompt: `Find the missing side. Round to two decimal places.`,
+        fig: stdFig({ ang, variant, gP: null, gQ: null, nm, v, unit, show }) });
+      return p;
+    },
+
+    ident(form) {
+      const nm = names(), ang = angPick(25, 65), variant = ri(0, 3);
+      const phi = form === "phi", fn = phi ? pick(["sin", "cos", "tan"]) : form;
+      const g = phi ? "φ" : pick(["θ", "θ", "φ"]);
+      const opp = phi ? nm.adj : nm.opp, adj = phi ? nm.opp : nm.adj, hyp = nm.hyp;
+      const side = { opp, adj, hyp };
+      const ratios = [["opp", "hyp"], ["adj", "hyp"], ["opp", "adj"], ["adj", "opp"]];
+      const right = [NUM[fn], DEN[fn]];
+      const options = shuffle(ratios.map(([n, d]) => ({ html: F(V(side[n]), V(side[d])), ok: n === right[0] && d === right[1] })));
+      const word = { opp: "opposite", adj: "adjacent", hyp: "hypotenuse" };
+      return { form, choice: true,
+        prompt: `Look at the triangle. Which ratio equals ${FN(fn)} ${G(g)}?`,
+        fig: stdFig({ ang, variant, gP: phi ? "θ" : g, gQ: phi ? "φ" : null, nm, v: {}, unit: "", show: { opp: "name", adj: "name", hyp: "name" }, angShow: "name" }),
+        options, ansHTML: `${FN(fn)} ${G(g)} = ${F(V(side[right[0]]), V(side[right[1]]))}`,
+        steps: [`The hypotenuse is across from the right angle: ${V(hyp)}.`,
+                `The side across from ${G(g)} (the one that doesn't touch it) is <strong>opposite</strong>: ${V(opp)}.`,
+                `The other side that touches ${G(g)} is <strong>adjacent</strong>: ${V(adj)}.`,
+                `${SOH[fn]}: ${FN(fn)} ${G(g)} = ${F(word[right[0]], word[right[1]])} = ${F(V(side[right[0]]), V(side[right[1]]))}`],
+        hint: `First find the hypotenuse (across from the right angle). The opposite side is the one that does not touch ${G(g)}. Then use SOH CAH TOA.` };
+    },
+
+    // Find a side with sin, cos, or tan. top = true: unknown is on top of the ratio (multiply); false: on the bottom (divide).
+    side(fn, top) {
+      const nm = names(), g = pick(["θ", "θ", "φ"]), ang = angPick(), unit = pick(["m", "cm", "m"]), variant = ri(0, 3);
+      const kR = top ? DEN[fn] : NUM[fn], uR = top ? NUM[fn] : DEN[fn];
+      const kv = (kR === "hyp" ? ri(50, 300) : ri(30, 200)) / 10, t = TRIG[fn](ang);
+      const ans = top ? kv * t : kv / t;
+      const K = nm[kR], U = nm[uR], kS = f1(kv), T = `${FN(fn)} ${G(g)}`, Tn = `${FN(fn)} ${ang}°`;
+      const v = {}; v[kR] = kS;
+      const show = { opp: "name", adj: "name", hyp: "name" }; show[kR] = "val"; show[uR] = "?";
+      const numV = top ? ans : kv, denV = top ? kv : ans;
+      const steps = [`${V(U)} is ${ROLE(uR, g)} and ${V(K)} is ${ROLE(kR, g)}. Those two go with ${SOH[fn]}: ${T} = ${F(top ? V(U) : V(K), top ? V(K) : V(U))}`];
+      if (top) steps.push(`Multiply both sides by ${V(K)}: ${V(U)} = ${V(K)} ${T}`, `${V(U)} = ${kS} &times; ${Tn} = ${kS} &times; ${f4(t)} = ${fmt(ans)} ${unit}`);
+      else steps.push(`Multiply both sides by ${V(U)}: ${V(U)} ${T} = ${V(K)}`, `Divide both sides by ${T}: ${V(U)} = ${F(V(K), T)}`, `${V(U)} = ${F(kS, Tn)} = ${F(kS, f4(t))} = ${fmt(ans)} ${unit}`);
+      const slips = [[top ? kv / t : kv * t, top
+        ? `It looks like you divided. ${V(U)} is on <strong>top</strong> of the ratio, so multiply both sides by ${V(K)}.`
+        : `It looks like you multiplied. ${V(U)} is on the <strong>bottom</strong> of the ratio, so after multiplying it up you <strong>divide</strong> by ${T}.`]];
+      ["sin", "cos", "tan"].filter((f) => f !== fn).forEach((f) => slips.push([top ? kv * TRIG[f](ang) : kv / TRIG[f](ang),
+        `That matches using ${FNWORD[f]} instead of ${FNWORD[fn]}. ${V(U)} is ${ROLE(uR, g)} and ${V(K)} is ${ROLE(kR, g)}, so this is ${SOH[fn]}.`]));
+      return { form: fn, unit, ans, isAngle: false, vHTML: V(U), steps, slips,
+        rad: top ? kv * TRIG_RAD[fn](ang) : kv / TRIG_RAD[fn](ang),
+        prompt: `Find side ${V(U)}. Round to two decimal places.`,
+        fig: stdFig({ ang, variant, gP: g, gQ: null, nm, v, unit, show, angShow: "val", angVal: ang }),
+        given: `Given: ${G(g)} = ${ang}°, &nbsp;${V(K)} = ${kS} ${unit}. &nbsp;Find ${V(U)}.`,
+        hint: `${V(U)} is ${ROLE(uR, g)}; ${V(K)} is ${ROLE(kR, g)}. Which of SOH CAH TOA uses those two sides? Write that ratio, then `
+          + (top ? `multiply both sides by ${V(K)}.` : `notice ${V(U)} is on the bottom: multiply both sides by ${V(U)}, then divide by ${T}.`),
+        check: `${F(fmt(numV), fmt(denV))} = ${f4(numV / denV)}, and ${Tn} = ${f4(t)}. They match.` };
+    },
+
+    inv(fn) {
+      const nm = names(), g = pick(["θ", "θ", "φ"]), unit = pick(["m", "cm", "m"]), variant = ri(0, 3), a0 = angPick();
+      let nv, dv;
+      if (fn === "tan") { dv = ri(30, 200) / 10; nv = Math.round(dv * TRIG.tan(a0) * 10) / 10; }
+      else { dv = ri(60, 300) / 10; nv = Math.round(dv * TRIG[fn](a0) * 10) / 10; }
+      const ratio = nv / dv, ans = ATRIG[fn](ratio);
+      const nR = NUM[fn], dR = DEN[fn], N = nm[nR], Dn = nm[dR];
+      const v = {}; v[nR] = f1(nv); v[dR] = f1(dv);
+      const show = { opp: "name", adj: "name", hyp: "name" }; show[nR] = "val"; show[dR] = "val";
+      const slips = [[90 - ans, `That's the <em>other</em> acute angle (90° ${MINUS} ${G(g)}). Check which side is opposite ${G(g)}: it's the one that doesn't touch ${G(g)}.`],
+                     [ratio, `That's ${FN(fn)} ${G(g)}, the ratio of the sides. Apply ${INV(fn)} to it to get the angle.`]];
+      ["sin", "cos", "tan"].filter((f) => f !== fn && (f === "tan" || ratio <= 1)).forEach((f) => slips.push([ATRIG[f](ratio),
+        `That matches ${INV(f)}. You know ${V(N)} (${ROLE(nR, g)}) and ${V(Dn)} (${ROLE(dR, g)}), so use ${SOH[fn]} and ${INV(fn)}.`]));
+      return { form: fn, unit: "°", ans, isAngle: true, vHTML: G(g), slips, rad: ans * D,
+        prompt: `Find angle ${G(g)}. Round to one decimal place.`,
+        fig: stdFig({ ang: ans, variant, gP: g, gQ: null, nm, v, unit, show, angShow: "?" }),
+        given: `Given: ${V(N)} = ${f1(nv)} ${unit}, &nbsp;${V(Dn)} = ${f1(dv)} ${unit}. &nbsp;Find ${G(g)}.`,
+        steps: [`${V(N)} is ${ROLE(nR, g)} and ${V(Dn)} is ${ROLE(dR, g)}, so use ${SOH[fn]}: ${FN(fn)} ${G(g)} = ${F(V(N), V(Dn))} = ${F(f1(nv), f1(dv))} = ${f4(ratio)}`,
+                `Undo ${FNWORD[fn]} with inverse ${FNWORD[fn]}: ${G(g)} = ${INV(fn)}(${f4(ratio)}) = ${deg(ans)}`],
+        hint: `Which two sides do you know, relative to ${G(g)}? Pick the matching ratio from SOH CAH TOA, divide the sides, then use ${INV("sin")}, ${INV("cos")}, or ${INV("tan")} (calculator in degree mode).`,
+        check: `${FN(fn)} ${deg(ans)} = ${f4(TRIG[fn](Math.round(ans * 10) / 10))}, which matches ${f4(ratio)}.` };
+    },
+
+    word(form) {
+      const P = { form, isAngle: false, rad: null };
+      const hz = pick([0, 2]);      // keep the ground horizontal in sketches
+      if (form === "kick" || form === "pull") {
+        const kick = form === "kick", ang = angPick(20, 70);
+        const mag = kick ? ri(120, 300) / 10 : ri(40, 250), mS = kick ? f1(mag) : String(mag), u = kick ? "m/s" : "N";
+        const fn = kick ? "sin" : "cos", other = kick ? "cos" : "sin", ans = mag * TRIG[fn](ang);
+        const sym = kick ? "v" : "F", comp = kick ? "y" : "x";
+        Object.assign(P, { unit: u, ans, rad: mag * TRIG_RAD[fn](ang), vHTML: `${V(sym)}<sub>${comp}</sub>`,
+          prompt: kick ? `A soccer ball is kicked at ${mS} m/s at ${G("θ")} = ${ang}° above the horizontal. What is the <strong>vertical</strong> component of its velocity? Round to two decimal places.`
+                       : `A rope pulls a sled with a force of ${mS} N at ${G("θ")} = ${ang}° above the horizontal. What is the <strong>horizontal</strong> component of the force? Round to two decimal places.`,
+          sketch: sketch(ang, hz, "θ", { hyp: [`${sym} = ${mS} ${u}`, `the ${kick ? "velocity" : "force"} (the hypotenuse)`, `${mS} ${u}`],
+            opp: [kick ? "vertical = ?" : "vertical", "the vertical component", kick ? "unknown" : "", kick],
+            adj: [kick ? "horizontal" : "horizontal = ?", "the horizontal component", kick ? "" : "unknown", !kick] }, `θ = ${ang}°`, `Angle theta is ${ang} degrees.`),
+          steps: [`Sketch it: the ${kick ? "velocity" : "force"} is the hypotenuse. The ${kick ? "vertical" : "horizontal"} component is ${kick ? "opposite" : "adjacent to"} ${G("θ")}.`,
+                  `${SOH[fn]}: ${FN(fn)} ${G("θ")} = ${F(`${V(sym)}<sub>${comp}</sub>`, V(sym))}, so ${V(sym)}<sub>${comp}</sub> = ${V(sym)} ${FN(fn)} ${G("θ")}`,
+                  `${V(sym)}<sub>${comp}</sub> = ${mS} &times; ${FN(fn)} ${ang}° = ${fmt(ans)} ${u}`],
+          hint: `Sketch a right triangle with the ${kick ? "velocity" : "force"} as the hypotenuse. Is the ${kick ? "vertical" : "horizontal"} side opposite or adjacent to ${G("θ")}?`,
+          check: `The component (${fmt(ans)} ${u}) is smaller than the full ${kick ? "speed" : "force"} (${mS} ${u}), as it must be.`,
+          slips: [[mag * TRIG[other](ang), `That's the ${kick ? "horizontal" : "vertical"} component. The ${kick ? "vertical side is opposite" : "horizontal side is adjacent to"} ${G("θ")}, so use ${FNWORD[fn]}.`],
+                  [mag / TRIG[fn](ang), `It looks like you divided. The component is on top of the ratio, so multiply.`]] });
+      } else if (form === "ladderAng" || form === "ladderH") {
+        const L = ri(40, 90) / 10, a0 = ri(55, 78), d = Math.round(L * TRIG.cos(a0) * 10) / 10;
+        const angle = ATRIG.cos(d / L), h = Math.sqrt(L * L - d * d);
+        if (form === "ladderAng") {
+          Object.assign(P, { unit: "°", isAngle: true, ans: angle, rad: angle * D, vHTML: G("φ"),
+            prompt: `A ${f1(L)} m ladder leans against a vertical wall. Its foot is ${f1(d)} m from the wall. What angle ${G("φ")} does the ladder make with the ground? Round to one decimal place.`,
+            steps: [`Sketch it: the ladder is the hypotenuse. The distance from the wall runs along the ground and touches ${G("φ")}, so it is adjacent.`,
+                    `CAH: ${FN("cos")} ${G("φ")} = ${F("adjacent", "hypotenuse")} = ${F(f1(d), f1(L))} = ${f4(d / L)}`,
+                    `${G("φ")} = ${INV("cos")}(${f4(d / L)}) = ${deg(angle)}`],
+            hint: `The ladder is the hypotenuse. Is the ${f1(d)} m distance opposite or adjacent to ${G("φ")} (the angle at the foot)?`,
+            check: `${FN("cos")} ${deg(angle)} = ${f4(TRIG.cos(Math.round(angle * 10) / 10))}, which matches ${f4(d / L)}.`,
+            slips: [[90 - angle, `That's the angle between the ladder and the <em>wall</em>. ${G("φ")} is at the ground, and the ${f1(d)} m distance touches it, so use cosine.`],
+                    [d / L, `That's ${FN("cos")} ${G("φ")}. Apply ${INV("cos")} to get the angle.`]] });
+        } else {
+          Object.assign(P, { unit: "m", ans: h, vHTML: V("h"),
+            prompt: `A ${f1(L)} m ladder leans against a vertical wall. Its foot is ${f1(d)} m from the wall. How high up the wall does the ladder reach? Round to two decimal places.`,
+            steps: [`Sketch it: the ladder is the hypotenuse; the ground distance and the height are the legs.`,
+                    `${SQ(V("h"))} + ${SQ(f1(d))} = ${SQ(f1(L))}, so ${SQ(V("h"))} = ${fmt(L * L)} ${MINUS} ${fmt(d * d)} = ${fmt(L * L - d * d)}`,
+                    `${V("h")} = ${SQRT(fmt(L * L - d * d))} = ${fmt(h)} m`],
+            hint: `You know two sides of a right triangle and want the third: that's the Pythagorean theorem. The ladder is the hypotenuse.`,
+            check: `The height (${fmt(h)} m) is less than the ladder length (${f1(L)} m), as it must be.`,
+            slips: [[Math.hypot(L, d), `The ladder is the hypotenuse, the longest side, so the height must be shorter than ${f1(L)} m. Subtract the squares.`],
+                    [L * L - d * d, `That's ${SQ(V("h"))}. Take the square root as the last step.`], [L - d, `Subtract the <em>squares</em>, not the lengths, then take the square root.`]] });
+        }
+        P.sketch = sketch(form === "ladderAng" ? angle : a0, hz, "φ", { hyp: [`ladder ${f1(L)} m`, "the ladder (the hypotenuse)", `${f1(L)} meters`],
+          adj: [`${f1(d)} m`, "the ground", `${f1(d)} meters`], opp: [form === "ladderH" ? "h = ?" : "wall", "the wall", form === "ladderH" ? "unknown" : "", form === "ladderH"] },
+          form === "ladderAng" ? "φ = ?" : "φ", form === "ladderAng" ? "Angle phi, between the ladder and the ground, is unknown." : "");
+      } else if (form === "shadow") {
+        const s = ri(60, 250) / 10, ang = angPick(20, 65), ans = s * TRIG.tan(ang);
+        Object.assign(P, { unit: "m", ans, rad: s * TRIG_RAD.tan(ang), vHTML: V("h"),
+          prompt: `A tree casts a shadow ${f1(s)} m long when the Sun is ${G("θ")} = ${ang}° above the horizon. How tall is the tree? Round to two decimal places.`,
+          sketch: sketch(ang, hz, "θ", { adj: [`shadow ${f1(s)} m`, "the shadow, along the ground", `${f1(s)} meters`], opp: ["tree h = ?", "the tree", "unknown", true], hyp: ["sunlight", "the sunlight ray (the hypotenuse)", ""] }, `θ = ${ang}°`, `Angle theta, at the tip of the shadow, is ${ang} degrees.`),
+          steps: [`Sketch it: the tree is opposite ${G("θ")} and the shadow is adjacent. You don't know the hypotenuse, so use TOA.`,
+                  `${FN("tan")} ${G("θ")} = ${F(V("h"), "shadow")}, so ${V("h")} = shadow &times; ${FN("tan")} ${G("θ")}`,
+                  `${V("h")} = ${f1(s)} &times; ${FN("tan")} ${ang}° = ${f1(s)} &times; ${f4(TRIG.tan(ang))} = ${fmt(ans)} m`],
+          hint: `Draw the tree, its shadow on the ground, and the sunlight from the top of the tree to the tip of the shadow. ${G("θ")} is at the tip of the shadow. Which ratio uses opposite and adjacent?`,
+          check: `${F(fmt(ans), f1(s))} = ${f4(ans / s)}, and ${FN("tan")} ${ang}° = ${f4(TRIG.tan(ang))}. They match.`,
+          slips: [[s / TRIG.tan(ang), `It looks like you divided. The height is on top of the ratio (${F(V("h"), "shadow")}), so multiply.`],
+                  [s * TRIG.sin(ang), `That matches using sine. Sine needs the hypotenuse; here you know the adjacent side, so use tangent.`],
+                  [s * TRIG.cos(ang), `That matches using cosine. The tree is opposite ${G("θ")} and the shadow is adjacent, so use tangent.`]] });
+      } else if (form === "hike" || form === "hikeAng") {
+        const e = ri(15, 60) / 10, n = ri(15, 60) / 10, dist = Math.hypot(e, n), ang = ATRIG.tan(n / e);
+        const sk = (unkD) => sketch(ang, 0, unkD ? null : "θ", { adj: [`east ${f1(e)} km`, "the eastward leg", `${f1(e)} kilometers`], opp: [`north ${f1(n)} km`, "the northward leg", `${f1(n)} kilometers`],
+          hyp: [unkD ? "d = ?" : "d", "the straight line from start to finish (the hypotenuse)", unkD ? "unknown" : "", unkD] }, unkD ? "" : "θ = ?", unkD ? "" : "Angle theta, at the start, is unknown.");
+        if (form === "hike") {
+          Object.assign(P, { unit: "km", ans: dist, vHTML: V("d"), sketch: sk(true),
+            prompt: `A hiker walks ${f1(e)} km east, then ${f1(n)} km north. How far is she, in a straight line, from where she started? Round to two decimal places.`,
+            steps: [`Sketch it: the east and north walks are the legs of a right triangle; the straight-line distance is the hypotenuse.`,
+                    `${SQ(V("d"))} = ${SQ(f1(e))} + ${SQ(f1(n))} = ${fmt(e * e)} + ${fmt(n * n)} = ${fmt(e * e + n * n)}`, `${V("d")} = ${SQRT(fmt(e * e + n * n))} = ${fmt(dist)} km`],
+            hint: `East and north are perpendicular, so the two walks are the legs of a right triangle. Use the Pythagorean theorem.`,
+            check: `${fmt(dist)} km is longer than either leg but shorter than the ${fmt(e + n)} km she actually walked.`,
+            slips: [[e + n, `That's the total distance walked. The straight-line distance is the hypotenuse: square, add, then take the square root.`], [e * e + n * n, `That's ${SQ(V("d"))}. Take the square root.`]] });
+        } else {
+          Object.assign(P, { unit: "°", isAngle: true, ans: ang, rad: ang * D, vHTML: G("θ"), sketch: sk(false),
+            prompt: `A hiker walks ${f1(e)} km east, then ${f1(n)} km north. Seen from her starting point, at what angle ${G("θ")} north of east is she? Round to one decimal place.`,
+            steps: [`Sketch it: ${G("θ")} is at the start, between the east leg and the straight line to the finish. North is opposite ${G("θ")}; east is adjacent.`,
+                    `TOA: ${FN("tan")} ${G("θ")} = ${F("north", "east")} = ${F(f1(n), f1(e))} = ${f4(n / e)}`, `${G("θ")} = ${INV("tan")}(${f4(n / e)}) = ${deg(ang)}`],
+            hint: `${G("θ")} is measured from the east direction at the starting point. Which leg is opposite ${G("θ")}, and which is adjacent?`,
+            check: `${FN("tan")} ${deg(ang)} = ${f4(TRIG.tan(Math.round(ang * 10) / 10))}, which matches ${f4(n / e)}.`,
+            slips: [[90 - ang, `That's the angle measured from north (east of north). ${G("θ")} is measured from east, so north is the opposite side.`], [n / e, `That's ${FN("tan")} ${G("θ")}. Apply ${INV("tan")} to get the angle.`]] });
+        }
+      } else if (form === "ramp") {
+        const L = ri(30, 80) / 10, a0 = ri(20, 40), h = Math.round(L * TRIG.sin(a0) * 100) / 100, ans = ATRIG.sin(h / L);
+        Object.assign(P, { unit: "°", isAngle: true, ans, rad: ans * D, vHTML: G("θ"),
+          prompt: `A loading ramp is ${f1(L)} m long, measured along its sloping surface, and its top is ${h.toFixed(2)} m above the ground. What angle ${G("θ")} does the ramp make with the ground? Round to one decimal place.`,
+          sketch: sketch(ans, hz, "θ", { hyp: [`ramp ${f1(L)} m`, "the ramp surface (the hypotenuse)", `${f1(L)} meters`], opp: [`${h.toFixed(2)} m`, "the height", `${h.toFixed(2)} meters`], adj: ["ground", "the ground", ""] }, "θ = ?", "Angle theta, at the bottom of the ramp, is unknown."),
+          steps: [`Sketch it: the sloping ramp is the hypotenuse; the height is opposite ${G("θ")}.`,
+                  `SOH: ${FN("sin")} ${G("θ")} = ${F(h.toFixed(2), f1(L))} = ${f4(h / L)}`, `${G("θ")} = ${INV("sin")}(${f4(h / L)}) = ${deg(ans)}`],
+          hint: `The ${f1(L)} m is measured along the slope, so it's the hypotenuse. The height is opposite ${G("θ")}. Which ratio is that?`,
+          check: `${FN("sin")} ${deg(ans)} = ${f4(TRIG.sin(Math.round(ans * 10) / 10))}, which matches ${f4(h / L)}.`,
+          slips: [[ATRIG.tan(h / L), `That matches ${INV("tan")}. The ${f1(L)} m runs along the slope, so it's the hypotenuse, not the ground distance: use ${INV("sin")}.`],
+                  [ATRIG.cos(h / L), `That matches ${INV("cos")}. The height is <em>opposite</em> ${G("θ")}, so use ${INV("sin")}.`],
+                  [h / L, `That's ${FN("sin")} ${G("θ")}. Apply ${INV("sin")} to get the angle.`]] });
+      } else { // plane
+        const dd = ri(20, 90) / 10, ang = ri(12, 30), ans = dd * TRIG.sin(ang);
+        Object.assign(P, { unit: "km", ans, rad: dd * TRIG_RAD.sin(ang), vHTML: V("h"),
+          prompt: `An airplane climbs in a straight line at ${G("φ")} = ${ang}° above the horizontal. After it travels ${f1(dd)} km along its path, how much altitude has it gained? Round to two decimal places.`,
+          sketch: sketch(ang, hz, "φ", { hyp: [`path ${f1(dd)} km`, "the flight path (the hypotenuse)", `${f1(dd)} kilometers`], opp: ["h = ?", "the altitude gained", "unknown", true], adj: ["horizontal", "the horizontal distance", ""] }, `φ = ${ang}°`, `Angle phi is ${ang} degrees.`),
+          steps: [`Sketch it: the flight path is the hypotenuse; the altitude gained is opposite ${G("φ")}.`,
+                  `SOH: ${FN("sin")} ${G("φ")} = ${F(V("h"), "path")}, so ${V("h")} = path &times; ${FN("sin")} ${G("φ")}`,
+                  `${V("h")} = ${f1(dd)} &times; ${FN("sin")} ${ang}° = ${f1(dd)} &times; ${f4(TRIG.sin(ang))} = ${fmt(ans)} km`],
+          hint: `The ${f1(dd)} km is along the slanted path, so it's the hypotenuse. The altitude gained is opposite ${G("φ")}.`,
+          check: `The altitude gained (${fmt(ans)} km) is less than the distance flown (${f1(dd)} km), as it must be.`,
+          slips: [[dd * TRIG.cos(ang), `That's the horizontal distance covered. The altitude gained is opposite ${G("φ")}, so use sine.`],
+                  [dd * TRIG.tan(ang), `That matches using tangent. The ${f1(dd)} km is along the path (the hypotenuse), so use sine.`],
+                  [dd / TRIG.sin(ang), `It looks like you divided. The height is on top of the ratio, so multiply.`]] });
+      }
+      return P;
+    },
+  };
+
+  // Regenerate if a common mistake would land within the answer tolerance (so a wrong method is never graded correct).
+  const fair = (make) => { let p; for (let i = 0; i < 40; i++) { p = make(); if (p.choice) return p;
+    const clash = (p.slips || []).some(([v]) => close(v, p.ans, p.isAngle)) || (p.rad !== null && close(Math.abs(p.rad), p.ans, p.isAngle));
+    if (!clash) return p; } return p; };
+
+  // ---------- topics ----------
+  const sohFig = fig({ ang: 37, variant: 0, gP: "θ", gQ: null,
+    lab: { opp: "opposite", adj: "adjacent", hyp: "hypotenuse" }, unk: {},
+    who: { opp: "the opposite side", adj: "the adjacent side", hyp: "the hypotenuse" }, say: { opp: "", adj: "", hyp: "" }, angLab: "", angSay: "" });
+  const WORD_FORMS = shuffle(["kick", "ladderAng", "shadow", "hike", "pull", "ramp", "hikeAng", "ladderH", "plane"]);
+  const TOPICS = [
+    {
+      id: "pyth", title: "The Pythagorean theorem", need: 1,
+      idea: `<p>In a right triangle, the side across from the right angle is the <strong>hypotenuse</strong>, ${V("C")}. It is always the longest side. The other two sides, ${V("A")} and ${V("B")}, are the <strong>legs</strong>.</p><p class="eq-sm" style="text-align:center">${SQ(V("A"))} + ${SQ(V("B"))} = ${SQ(V("C"))}</p><p>Missing hypotenuse: square the legs, add, take the square root. Missing leg: <strong>subtract</strong> instead, <span class="nw">${SQ(V("A"))} = ${SQ(V("C"))} ${MINUS} ${SQ(V("B"))}</span>.</p>`,
+      more: `<p>Example: legs ${V("A")} = 3 m and ${V("B")} = 4 m.</p><ol><li>${SQ(3)} + ${SQ(4)} = ${SQ(V("C"))} &rarr; 9 + 16 = 25</li><li>${V("C")} = ${SQRT("25")} = 5 m</li></ol><p>Missing leg example: ${V("C")} = 13 m and ${V("B")} = 12 m. ${SQ(V("A"))} = 169 ${MINUS} 144 = 25, so ${V("A")} = 5 m.</p><p>Physics example: a displacement of 3 m east and 4 m north is 5 m from the start.</p>`,
+      forms: ["hyp", "leg"],
+      fixed: () => mk.pyth("hyp", true),
+      gen: (form) => fair(() => mk.pyth(form, false)),
+    },
+    {
+      id: "ident", title: "Opposite, adjacent, and hypotenuse", need: 1, choice: true,
+      idea: `<p>Sine, cosine, and tangent are ratios of sides, named from the point of view of one acute angle, ${G("θ")}:</p><ul><li><strong>Hypotenuse:</strong> across from the right angle (longest side).</li><li><strong>Opposite:</strong> across from ${G("θ")}; it doesn't touch ${G("θ")}.</li><li><strong>Adjacent:</strong> the other side that touches ${G("θ")}.</li></ul><div class="fig">${sohFig}</div><p class="eq-sm" style="text-align:center">${FN("sin")} ${G("θ")} = ${F("opposite", "hypotenuse")} &nbsp;&nbsp; ${FN("cos")} ${G("θ")} = ${F("adjacent", "hypotenuse")} &nbsp;&nbsp; ${FN("tan")} ${G("θ")} = ${F("opposite", "adjacent")}</p><p>Memory aid: <strong>SOH CAH TOA</strong> (Sine = Opposite/Hypotenuse, Cosine = Adjacent/Hypotenuse, Tangent = Opposite/Adjacent).</p>`,
+      more: `<p>Opposite and adjacent depend on <em>which</em> angle you stand at. In one triangle with acute angles ${G("θ")} and ${G("φ")}, the side opposite ${G("θ")} is adjacent to ${G("φ")}, and the reverse. The hypotenuse never changes.</p><p>So if ${FN("sin")} ${G("θ")} = ${F(V("A"), V("C"))}, then ${FN("cos")} ${G("φ")} = ${F(V("A"), V("C"))} too.</p><p>The triangle can be turned or flipped any way; always find the right angle first.</p>`,
+      forms: ["sin", "cos", "tan", "phi"],
+      fixed: null,
+      gen: (form) => mk.ident(form),
+    },
+    {
+      id: "top", title: "Finding a side (unknown on top)", need: 1,
+      idea: `<p>Know an angle and one side? Pick the ratio from SOH CAH TOA that uses the side you know and the side you want.</p><p>If the unknown is on <strong>top</strong> of the ratio, <strong>multiply</strong> both sides by the known side.</p>`,
+      more: `<p>Example: ${G("θ")} = 35°, hypotenuse ${V("C")} = 12.0 m. Find the side ${V("A")} opposite ${G("θ")}.</p><ol><li>Opposite and hypotenuse: SOH. ${FN("sin")} ${G("θ")} = ${F(V("A"), V("C"))}</li><li>Multiply both sides by ${V("C")}: ${V("A")} = ${V("C")} ${FN("sin")} ${G("θ")}</li><li>${V("A")} = 12.0 &times; ${FN("sin")} 35° = 12.0 &times; 0.5736 = 6.88 m</li></ol><p>Physics example: a vector of magnitude ${V("F")} at angle ${G("θ")} has components ${V("F")} ${FN("cos")} ${G("θ")} and ${V("F")} ${FN("sin")} ${G("θ")}.</p>`,
+      forms: ["sin", "cos", "tan"],
+      fixed: null,
+      gen: (form) => fair(() => mk.side(form, true)),
+    },
+    {
+      id: "bottom", title: "Finding a side (unknown on the bottom)", need: 1,
+      idea: `<p>Sometimes the side you want ends up on the <strong>bottom</strong> of the ratio. Multiply both sides by the unknown to bring it up, then <strong>divide</strong> by the sine, cosine, or tangent.</p><p>Quick rule: unknown on the bottom &rarr; known side &divide; trig value.</p>`,
+      more: `<p>Example: ${G("θ")} = 30°, the side opposite ${G("θ")} is ${V("A")} = 5.0 m. Find the hypotenuse ${V("C")}.</p><ol><li>SOH: ${FN("sin")} ${G("θ")} = ${F(V("A"), V("C"))}</li><li>Multiply both sides by ${V("C")}: ${V("C")} ${FN("sin")} ${G("θ")} = ${V("A")}</li><li>Divide by ${FN("sin")} ${G("θ")}: ${V("C")} = ${F(V("A"), `${FN("sin")} ${G("θ")}`)} = ${F("5.0", "0.5")} = 10.0 m</li></ol><p>Check: the hypotenuse (10.0 m) is longer than the leg (5.0 m). If your answer for a hypotenuse comes out <em>shorter</em> than a leg, you multiplied instead of dividing.</p>`,
+      forms: ["sin", "cos", "tan"],
+      fixed: null,
+      gen: (form) => fair(() => mk.side(form, false)),
+    },
+    {
+      id: "inv", title: "Finding an angle (inverse functions)", need: 1,
+      idea: `<p>Know two sides and want the angle? Find the ratio, then use an <strong>inverse</strong> function to turn the ratio back into an angle.</p><p class="eq-sm" style="text-align:center">If ${FN("sin")} ${G("θ")} = 0.6, then ${G("θ")} = ${INV("sin")}(0.6) = 36.9°</p><p>${INV("sin")} means "the angle whose sine is", not 1 &divide; sin. On most calculators it's <kbd>2nd</kbd> or <kbd>Shift</kbd> then <kbd>sin</kbd>. Degree mode matters here too.</p>`,
+      more: `<p>Example: the side opposite ${G("θ")} is ${V("A")} = 5.0 m and the side adjacent is ${V("B")} = 12.0 m.</p><ol><li>Opposite and adjacent: TOA. ${FN("tan")} ${G("θ")} = ${F("5.0", "12.0")} = 0.4167</li><li>${G("θ")} = ${INV("tan")}(0.4167) = 22.6°</li></ol><p>Check: the two acute angles add to 90°, so the other angle is ${G("φ")} = 67.4°. If you got 67.4° for ${G("θ")}, you had opposite and adjacent swapped.</p><p>Physics example: a vector with components ${V("A")}<sub>x</sub> and ${V("A")}<sub>y</sub> points at ${G("θ")} = ${INV("tan")}(${F(`${V("A")}<sub>y</sub>`, `${V("A")}<sub>x</sub>`)}) from the <var>x</var>-axis.</p>`,
+      forms: ["sin", "cos", "tan"],
+      fixed: null,
+      gen: (form) => fair(() => mk.inv(form)),
+    },
+    {
+      id: "word", title: "Word problems", need: 2,
+      idea: `<p>Physics problems rarely come with a triangle drawn for you. Work them in three steps:</p><ol><li><strong>Sketch</strong> the right triangle and mark the right angle.</li><li><strong>Label</strong> what you know and what you want, and mark the angle.</li><li><strong>Choose</strong>: two sides and want the third? Pythagorean theorem. Anything with an angle? SOH CAH TOA (or an inverse to find the angle).</li></ol>`,
+      more: `<p>Example: a ball is thrown at 20.0 m/s at 30° above the horizontal. Find the horizontal part of its velocity.</p><ol><li>Sketch: the velocity is the hypotenuse; horizontal is the side along the ground, touching the 30° angle (adjacent).</li><li>CAH: ${V("v")}<sub>x</sub> = ${V("v")} ${FN("cos")} ${G("θ")} = 20.0 &times; ${FN("cos")} 30° = 17.32 m/s</li></ol><p>Use the "Show a sketch" button if you get stuck.</p>`,
+      forms: WORD_FORMS,
+      fixed: null,
+      gen: (form) => fair(() => mk.word(form)),
+    },
+  ];
+
+  // ---------- state ----------
+  let state;
+  function freshState(topicIdx) {
+    return { order: topicIdx, pos: 0, results: {}, current: null, answered: false, usedHint: false,
+             elapsedMs: 0, startedAt: null, finished: false, radSlips: 0 };
+  }
+  const topicResult = (id) => state.results[id];
+
+  // Active-time clock (pauses when the tab is hidden).
+  function clockStart() { if (state.startedAt === null && !document.hidden) state.startedAt = performance.now(); }
+  function clockStop() { if (state.startedAt !== null) { state.elapsedMs += performance.now() - state.startedAt; state.startedAt = null; } }
+  function minutes() { return (state.elapsedMs + (state.startedAt !== null ? performance.now() - state.startedAt : 0)) / 60000; }
+  document.addEventListener("visibilitychange", () => { if (!state || state.finished) return; document.hidden ? clockStop() : clockStart(); });
+
+  // Max problems per topic; shrinks as time goes on so a struggling student still finishes in about 30 minutes.
+  function capFor(t) {
+    const base = t.choice || t.id === "word" ? 4 : 5, m = minutes();
+    if (m > 24) return 1; if (m > 18) return 2; if (m > 12) return Math.min(base, 3); return base;
+  }
+
+  // ---------- rendering ----------
+  const show = (id) => { ["intro", "lesson", "summary"].forEach((s) => ($(s).hidden = s !== id)); };
+
+  function startTopic() {
+    const t = TOPICS[state.order[state.pos]];
+    state.results[t.id] = state.results[t.id] || { attempts: 0, firstTry: 0, misses: 0, streak: 0, need: t.need, status: null, missedForms: [] };
+    $("progress-text").textContent = `Topic ${state.pos + 1} of ${state.order.length}: ${t.title}`;
+    $("progress").max = state.order.length; $("progress").value = state.pos;
+    $("concept-h").textContent = t.title;
+    $("concept-idea").innerHTML = t.idea;
+    $("concept-more").innerHTML = t.more;
+    $("concept-details").open = false;
+    newProblem(true);
+    $("concept-h").focus();
+  }
+
+  function newProblem(first) {
+    const t = TOPICS[state.order[state.pos]], r = topicResult(t.id);
+    let p;
+    if (first && r.attempts === 0 && t.fixed && !state.practiceMode) p = t.fixed();
+    else {
+      // Drill the form that was just missed; otherwise move through the forms.
+      const form = r.missedForms.length && r.lastWrong ? r.missedForms[r.missedForms.length - 1] : t.forms[(r.attempts + (state.practiceMode ? 1 : 0)) % t.forms.length];
+      let tries = 0;
+      do { p = t.gen(form); tries++; } while (state.current && p.given && p.given === state.current.given && tries < 20);
+    }
+    state.current = p; state.answered = false; state.usedHint = false;
+    $("feedback").hidden = true; $("feedback").className = "feedback"; $("next-row").hidden = true;
+    $("answer-error").textContent = "";
+    $("problem-h").textContent = `Problem ${r.attempts + 1}`;
+    $("problem-prompt").innerHTML = p.prompt;
+    $("problem-prompt").className = p.sketch ? "wordprob" : "";
+    $("problem-fig").innerHTML = p.fig || ""; $("problem-fig").hidden = !p.fig;
+    $("problem-given").innerHTML = p.given || ""; $("problem-given").hidden = !p.given;
+    $("sketch").innerHTML = p.sketch || ""; $("sketch-wrap").hidden = !p.sketch; $("sketch-wrap").open = false;
+    $("answer").setAttribute("aria-describedby", `${p.given ? "problem-given" : "problem-prompt"} answer-unit answer-error`);
+    if (p.choice) {
+      $("answer-form").hidden = true; $("choice-form").hidden = false;
+      $("choice-legend").innerHTML = p.prompt;
+      $("problem-prompt").hidden = true;
+      $("choices").innerHTML = p.options.map((o, i) => `<label class="choice"><input type="radio" name="choice" value="${i}"> <span class="eq-sm">${o.html}</span></label>`).join("");
+      $("check-btn-2").disabled = false;
+    } else {
+      $("problem-prompt").hidden = false;
+      $("answer-form").hidden = false; $("choice-form").hidden = true;
+      $("answer-label").innerHTML = `${p.vHTML} =`;
+      $("answer-unit").textContent = p.unit === "°" ? "degrees" : p.unit;
+      if (p.unit === "°") $("answer-unit").innerHTML = `<span aria-hidden="true">°</span><span class="sr-only">degrees</span>`;
+      const inp = $("answer"); inp.value = ""; inp.removeAttribute("aria-invalid"); inp.disabled = false;
+    }
+    $("check-btn").disabled = false; $("hint-btn").disabled = false; $("hint-btn-2").disabled = false;
+  }
+
+  // Accepts 6.88, -2, 3/4, "6.88 m", "36.9°", "A = 6.88".
+  function parseNumber(str) {
+    let s = str.trim().replace(/[−–—]/g, "-").replace(/,/g, "");
+    s = s.replace(/^[a-zA-Zθφ]+\s*[a-z]?\s*=/, "");
+    s = s.replace(/\s*(°|degrees?|deg|[a-zA-Z/]+)\s*$/i, "").replace(/\s+/g, "");
+    if (/^[-+]?\d*\.?\d+$/.test(s)) return parseFloat(s);
+    const m = s.match(/^([-+]?\d*\.?\d+)\/(\d*\.?\d+)$/);
+    if (m && parseFloat(m[2]) !== 0) return parseFloat(m[1]) / parseFloat(m[2]);
+    return null;
+  }
+
+  function showHint() {
+    const p = state.current; if (!p || state.answered) return;
+    state.usedHint = true;
+    const fb = $("feedback");
+    fb.className = "feedback hint"; fb.hidden = false;
+    fb.innerHTML = `<h3>Hint</h3><p>${p.hint}</p>`;
+    fb.focus();
+  }
+
+  function grade(correct, userText, userVal) {
+    const t = TOPICS[state.order[state.pos]], r = topicResult(t.id), p = state.current;
+    state.answered = true; r.attempts++;
+    const clean = correct && !state.usedHint;
+    if (clean) r.firstTry++;
+    if (!correct) { r.misses++; r.need = 2; r.missedForms.push(p.form); r.lastWrong = true; } else r.lastWrong = false;
+    r.streak = clean ? r.streak + 1 : 0;
+
+    const fb = $("feedback"); fb.hidden = false;
+    const ansText = p.choice ? p.ansHTML : `${p.vHTML} = ${p.isAngle ? deg(p.ans) : `${fmt(p.ans)} ${p.unit}`}`;
+    let html;
+    if (correct) {
+      fb.className = "feedback good";
+      html = `<h3>Correct!</h3><p class="eq-sm">${ansText}</p>${p.check ? `<p>Check: ${p.check}</p>` : ""}${state.usedHint ? `<p class="note">You used a hint, so let's try one more on your own.</p>` : ""}`;
+    } else {
+      fb.className = "feedback bad";
+      let slip = null;
+      if (!p.choice && userVal !== null) {
+        if (p.rad !== null && close(Math.abs(userVal), Math.abs(p.rad), false)) { slip = RAD_MSG; state.radSlips++; }
+        else { const hit = (p.slips || []).find(([v]) => close(userVal, v, p.isAngle)); if (hit) slip = hit[1]; }
+      }
+      html = `<h3>Not quite</h3><p>You answered <span class="eq-sm">${userText}</span>. The answer is <span class="eq-sm">${ansText}</span>.</p>`
+        + (slip ? `<p>${slip}</p>` : "")
+        + `<p><strong>Here's how:</strong></p><ol>${p.steps.map((s) => `<li>${s}</li>`).join("")}</ol>`
+        + (p.check ? `<p>Check: ${p.check}</p>` : "");
+      if (p.sketch) $("sketch-wrap").open = true;
+    }
+
+    // Decide what happens next.
+    let nextLabel = "Next problem";
+    if (r.streak >= r.need) {
+      r.status = r.misses === 0 ? "mastered" : "practiced";
+      nextLabel = state.pos + 1 < state.order.length ? "Next topic" : "See my summary";
+      html += r.misses === 0 ? `<p><strong>You've got this one.</strong> Moving on.</p>` : `<p><strong>Nice work: ${r.need} in a row.</strong> Moving on.</p>`;
+    } else if (r.attempts >= capFor(t)) {
+      r.status = r.streak > 0 || r.firstTry > 0 ? "partial" : "needs";
+      nextLabel = state.pos + 1 < state.order.length ? "Next topic" : "See my summary";
+      html += `<p>Let's move on for now. This topic will be listed in your summary so you can practice it later.</p>`;
+    } else if (!correct) {
+      html += `<p>Now try a similar one.</p>`;
+    }
+    fb.innerHTML = html;
+    $("next-btn").textContent = nextLabel;
+    $("next-row").hidden = false;
+    $("check-btn").disabled = true; $("check-btn-2").disabled = true; $("hint-btn").disabled = true; $("hint-btn-2").disabled = true;
+    if (!p.choice) $("answer").disabled = true;
+    fb.focus();
+  }
+
+  function next() {
+    const t = TOPICS[state.order[state.pos]], r = topicResult(t.id);
+    if (r.status) {
+      state.pos++;
+      if (state.pos >= state.order.length) return finish();
+      startTopic();
+    } else {
+      newProblem(false);
+      $("problem-h").focus();
+    }
+  }
+
+  // ---------- summary ----------
+  const STATUS = {
+    mastered: { label: "✓ Mastered", cls: "good" },
+    practiced: { label: "✓ Mastered after practice", cls: "ok" },
+    partial: { label: "! Getting there: practice more", cls: "bad" },
+    needs: { label: "✗ Needs practice", cls: "bad" },
+    skipped: { label: "– Not reached", cls: "bad" },
+  };
+  const AT = "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry";
+  const CP = "https://openstax.org/books/college-physics-2e/pages/3-3-vector-addition-and-subtraction-analytical-methods";
+  const PRACTICE = {
+    pyth: { tip: "Square the legs and add, then take the square root to get the hypotenuse. For a missing leg, subtract the squares.", ref: "Prealgebra 2e, Section 9.3" },
+    ident: { tip: "Find the hypotenuse first (across from the right angle). The opposite side doesn't touch the angle. Then SOH CAH TOA.", ref: "Algebra and Trigonometry 2e, Section 7.2" },
+    top: { tip: "Choose the ratio that uses the side you know and the side you want; multiply both sides by the known side.", ref: "Algebra and Trigonometry 2e, Section 7.2" },
+    bottom: { tip: "When the unknown lands on the bottom of the ratio, the answer is the known side divided by the trig value.", ref: "Algebra and Trigonometry 2e, Section 7.2" },
+    inv: { tip: `Divide the two known sides, then apply ${INV("sin")}, ${INV("cos")}, or ${INV("tan")} with the calculator in degree mode.`, ref: "Algebra and Trigonometry 2e, Section 8.3" },
+    word: { tip: "Sketch the triangle, label what you know and want, then choose the Pythagorean theorem or SOH CAH TOA.", ref: "College Physics 2e, Section 3.3" },
+  };
+
+  function finish() {
+    clockStop(); state.finished = true;
+    state.order.forEach((i) => { const t = TOPICS[i]; if (!state.results[t.id]) state.results[t.id] = { attempts: 0, firstTry: 0, status: "skipped" }; else if (!state.results[t.id].status) state.results[t.id].status = state.results[t.id].attempts ? (state.results[t.id].firstTry ? "partial" : "needs") : "skipped"; });
+    const mins = Math.max(1, Math.round(minutes()));
+    const name = $("student-name").value.trim();
+    const date = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+    $("summary-meta").textContent = `${name ? name + " · " : ""}${date} · Time spent: about ${mins} minute${mins === 1 ? "" : "s"}`;
+    const weak = state.order.map((i) => TOPICS[i]).filter((t) => ["partial", "needs", "skipped"].includes(state.results[t.id].status));
+    const practiced = state.order.map((i) => TOPICS[i]).filter((t) => state.results[t.id].status === "practiced");
+    const radNote = state.radSlips ? `<p><strong>Calculator check:</strong> ${state.radSlips === 1 ? "one of your answers" : `${state.radSlips} of your answers`} matched a calculator in radian mode. Before homework or an exam, set it to degree mode (DEG) and test that sin 30 gives 0.5.</p>` : "";
+    $("summary-headline").innerHTML = (weak.length === 0
+      ? `<p><strong>Great job: you showed every skill in this tutorial.</strong> ${practiced.length ? `You needed some practice on ${practiced.length} topic${practiced.length > 1 ? "s" : ""}, so a quick review of ${practiced.length > 1 ? "those" : "it"} before an exam would help.` : "You're ready for the trigonometry in College Physics."}</p>`
+      : `<p><strong>Work on ${weak.length} topic${weak.length > 1 ? "s" : ""}:</strong> ${weak.map((t) => t.title).join("; ")}.</p><p>${weak.length < state.order.length ? "Everything else is solid. " : ""}Use "Practice my weak topics again" below for fresh problems on just ${weak.length > 1 ? "these" : "this one"}.</p>`) + radNote;
+    $("summary-rows").innerHTML = state.order.map((i) => {
+      const t = TOPICS[i], r = state.results[t.id], st = STATUS[r.status];
+      return `<tr><th scope="row" style="background:none;color:inherit;font-weight:600">${t.title}</th><td><span class="badge ${st.cls}">${st.label}</span></td><td>${r.attempts ? `${r.firstTry} of ${r.attempts}` : "—"}</td></tr>`;
+    }).join("");
+    const work = [...weak, ...practiced];
+    $("summary-work").innerHTML = work.length
+      ? `<h3>What to practice</h3><ul>${work.map((t) => `<li><strong>${t.title}:</strong> ${PRACTICE[t.id].tip} <span class="note">Free practice: OpenStax ${PRACTICE[t.id].ref}.</span></li>`).join("")}</ul>`
+        + `<p class="noprint"><a href="${AT}" target="_blank" rel="noopener">OpenStax Algebra and Trigonometry 2e, 7.2 Right Triangle Trigonometry (opens in a new tab)</a><br><a href="${CP}" target="_blank" rel="noopener">OpenStax College Physics 2e, 3.3 Vector Addition and Subtraction: Analytical Methods (opens in a new tab)</a></p>`
+      : "";
+    $("practice-btn").hidden = weak.length === 0;
+    $("copy-status").textContent = "";
+    show("summary");
+    $("summary-h").focus();
+  }
+
+  function summaryText() {
+    const lines = ["Trigonometry Basics: Right Triangles — Summary", $("summary-meta").textContent, ""];
+    state.order.forEach((i) => { const t = TOPICS[i], r = state.results[t.id]; lines.push(`${t.title}: ${STATUS[r.status].label.replace(/^[^A-Za-z]+/, "")}${r.attempts ? ` (${r.firstTry} of ${r.attempts} correct on first try)` : ""}`); });
+    if (state.radSlips) lines.push("", "Calculator check: some answers matched radian mode. Use degree mode (DEG).");
+    return lines.join("\n");
+  }
+
+  // ---------- events ----------
+  function begin(order, practice) {
+    const name = $("student-name").value;
+    state = freshState(order); state.practiceMode = !!practice;
+    $("student-name").value = name;
+    clockStart();
+    show("lesson");
+    startTopic();
+  }
+  $("start-btn").addEventListener("click", () => begin(TOPICS.map((_, i) => i), false));
+  $("answer-form").addEventListener("submit", (e) => {
+    e.preventDefault(); if (state.answered) return;
+    const raw = $("answer").value, parsed = parseNumber(raw);
+    if (!raw.trim() || parsed === null || !isFinite(parsed)) {
+      $("answer").setAttribute("aria-invalid", "true");
+      $("answer-error").textContent = raw.trim() ? "Please enter a number, such as 6.88 or 36.9." : "Please type your answer first.";
+      $("answer").focus(); return;
+    }
+    $("answer").removeAttribute("aria-invalid"); $("answer-error").textContent = "";
+    const p = state.current;
+    grade(close(parsed, p.ans, p.isAngle), esc(raw.trim()), parsed);
+  });
+  $("choice-form").addEventListener("submit", (e) => {
+    e.preventDefault(); if (state.answered) return;
+    const sel = document.querySelector('input[name="choice"]:checked');
+    if (!sel) { $("answer-error").textContent = "Please choose one of the options first."; document.querySelector('input[name="choice"]').focus(); return; }
+    $("answer-error").textContent = "";
+    const opt = state.current.options[+sel.value];
+    grade(opt.ok, opt.html, null);
+    document.querySelectorAll('input[name="choice"]').forEach((i) => (i.disabled = true));
+  });
+  $("hint-btn").addEventListener("click", showHint);
+  $("hint-btn-2").addEventListener("click", showHint);
+  $("next-btn").addEventListener("click", next);
+  $("finish-early").addEventListener("click", finish);
+  $("print-btn").addEventListener("click", () => window.print());
+  $("restart-btn").addEventListener("click", () => { show("intro"); $("intro-h").focus(); });
+  $("practice-btn").addEventListener("click", () => {
+    const weak = state.order.filter((i) => ["partial", "needs", "skipped"].includes(state.results[TOPICS[i].id].status));
+    begin(weak, true);
+  });
+  $("copy-btn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(summaryText()); $("copy-status").textContent = "Summary copied. You can paste it into an email or your course site."; }
+    catch (e) { $("copy-status").textContent = "Copying isn't allowed in this browser. Use Print or save as PDF instead."; }
+  });
+
+  // Test hook (used only by automated checks; harmless otherwise).
+  window.__trigTutorial = { TOPICS, mk, get state() { return state; }, parseNumber, close };
+})();
+</script>
+</body>
+</html>
