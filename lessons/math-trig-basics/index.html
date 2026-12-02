@@ -32,6 +32,9 @@
   progress { width: 12rem; height: 1rem; accent-color: var(--accent); }
   .eq-sm { font-family: "Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-size: 1.15rem; }
   var { font-style: italic; font-family: "Cambria Math", Cambria, "Times New Roman", serif; }
+  sup, sub { font-size: .7em; line-height: 0; }
+  sup { vertical-align: .6em; } sub { vertical-align: -.25em; }
+  var + sup { margin-left: .1em; } var + sub { margin-left: .06em; }
   .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .85em; margin: 0 .12em; line-height: 1.1; }
   .frac > span:nth-child(2) { border-bottom: 2px solid currentColor; padding: 0 .15em; }
   .frac > span:nth-child(3) { padding: 0 .15em; }
